@@ -1,0 +1,40 @@
+{
+  "preparate": [
+    {
+      "id": 1,
+      "titlu": "Pizza Margherita",
+      "prioritate": "mare",
+      "gata": false
+    },
+    {
+      "id": 2,
+      "titlu": "Paste Carbonara",
+      "prioritate": "medie",
+      "gata": true
+    },
+    {
+      "id": 3,
+      "titlu": "Tiramisu",
+      "prioritate": "mica",
+      "gata": false
+    },
+    {
+      "id": 4,
+      "titlu": "Supă cremă de legume",
+      "prioritate": "medie",
+      "gata": false
+    },
+    {
+      "id": 5,
+      "titlu": "Salată Caesar",
+      "prioritate": "mica",
+      "gata": true
+    },
+    {
+      "titlu": "Papanasi",
+      "prioritate": "medie",
+      "gata": false,
+      "id": 6
+    }
+  ]
+}

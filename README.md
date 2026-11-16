@@ -88,3 +88,48 @@ Open `index.html` in a browser. No build step, no server.
 | S5-R6 | light / dark toggle: state + data-theme on html | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/App.jsx#L29-L33, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/App.css#L10-L24 | click the button, both system themes |
 | S5-R7 | no console warnings; README + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-05.md | F12, Console |
 | S5-R8 | commit "Stage 5" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commit/50e3d9d | commit history |
+
+
+
+## Stage 6: checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S6-R1 | data loaded from mock API (`json-server`) on mount | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/api.js, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskuriPage.jsx#L17-L31 | start API + app, refresh |
+| S6-R2 | all `fetch` calls isolated in `api.js` with `VITE_API_URL` | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/api.js#L1-L13, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/.env.example | read |
+| S6-R3 | loading state displayed while fetching | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskuriPage.jsx#L66-L70 | run with `--delay 4000`, refresh |
+| S6-R4 | error message displayed when API is unreachable | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskuriPage.jsx#L71-L75 | stop API, refresh |
+| S6-R5 | `db.json` with valid items and `npm run api` script | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/db.json, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/package.json | run `npm run api` |
+| S6-R6 | README Stage 6 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-06.md | read |
+| S6-R7 | commit "Stage 6" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
+
+
+
+
+## Stage 7: checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S7-R1 | controlled form: value + onChange on every field | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskForm.jsx#L43-L65 | read |
+| S7-R2 | empty title shows an error, nothing is sent | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskForm.jsx#L13-L18 | submit empty, watch Network |
+| S7-R3 | added item shows in the list and survives refresh | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskuriPage.jsx#L33-L36, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/api.js#L23-L28 | add, refresh |
+| S7-R4 | toggle and delete survive refresh | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskuriPage.jsx#L38-L55 | toggle/delete, refresh |
+| S7-R5 | button disabled while sending, form cleared only on success | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskForm.jsx#L28-L39 | `--delay 3000`; stop API and submit |
+| S7-R6 | tw.json and the data-testid attributes from table 7.3 | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/tw.json, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskCard.jsx#L6-L42 | querySelectorAll in the console |
+| S7-R7 | README Stage 7 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-07.md | read |
+| S7-R8 | commit "Stage 7" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
+
+
+
+## Stage 8: checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S8-R1 | header navigation changes page without reload | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/App.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/Layout.jsx#L12-L21 | click links, watch Network |
+| S8-R2 | click on an item opens its detail page | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskCard.jsx#L21-L27, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskDetaliuPage.jsx | click a title |
+| S8-R3 | refresh on the detail URL works; missing id shows an error | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskDetaliuPage.jsx#L13-L45 | refresh `/preparate/1`, open `/preparate/999` |
+| S8-R4 | unknown URL shows the app 404 page | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/App.jsx#L14, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/NotFoundPage.jsx | open `/ceva` |
+| S8-R5 | each component has its .module.css; index.css only shared styles | https://github.com/Mitrea-Andrei/proiect-tw/tree/main/frontend/src/components, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/index.css | read |
+| S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /<resource>/:id | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/Layout.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskCard.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskDetaliuPage.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/NotFoundPage.jsx | querySelector in the console |
+| S8-R7 | README Stage 8 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-08.md | read |
+| S8-R8 | commit "Stage 8" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
