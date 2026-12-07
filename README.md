@@ -133,3 +133,17 @@ Open `index.html` in a browser. No build step, no server.
 | S8-R6 | data-testid attributes from tables 7.3 and 8.2; detail route /<resource>/:id | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/Layout.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/components/TaskCard.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskDetaliuPage.jsx, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/NotFoundPage.jsx | querySelector in the console |
 | S8-R7 | README Stage 8 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-08.md | read |
 | S8-R8 | commit "Stage 8" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
+
+
+
+
+
+## Stage 9: own backend
+
+`json-server` is gone. The API is an Express server in `backend/`, with REST routes, server-side validation and CORS. Data is still kept in memory and resets on restart.
+
+## How to run
+
+```bash
+cd backend && npm install && npm run dev   # terminal 1, port 3001
+cd frontend && npm install && npm run dev  # terminal 2, port 5173
