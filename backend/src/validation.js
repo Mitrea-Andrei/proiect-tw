@@ -1,8 +1,6 @@
-// Validare pe server: datele de la client nu sunt niciodată de încredere.
 export const PRIORITATI = ["mica", "medie", "mare"];
 const TITLU_MAX = 100;
 
-// partial = true pentru PATCH (se verifică doar câmpurile trimise)
 export function valideazaPreparat(body, { partial = false } = {}) {
   const erori = [];
   const date = {};
@@ -36,10 +34,18 @@ export function valideazaPreparat(body, { partial = false } = {}) {
     date.gata = false;
   }
 
+  if (!partial || body.categorie_id !== undefined) {
+    const c = body.categorie_id ?? null;
+    if (c !== null && (!Number.isInteger(c) || c <= 0)) {
+      erori.push("categorie_id trebuie să fie un id valid sau null");
+    } else {
+      date.categorie_id = c;
+    }
+  }
+
   return { erori, date };
 }
 
-// Id-urile din adresă vin ca text; se acceptă doar numere întregi pozitive
 export function parseId(value) {
   const id = Number(value);
   return Number.isInteger(id) && id > 0 ? id : null;

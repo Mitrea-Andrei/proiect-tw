@@ -1,0 +1,138 @@
+.stage {
+  perspective: 1200px;
+  margin-bottom: 28px;
+}
+
+.card3d {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 28px 32px;
+  background:
+    radial-gradient(circle at 82% 22%, rgba(244, 208, 111, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 18% 85%, rgba(158, 27, 50, 0.32) 0%, transparent 50%),
+    linear-gradient(135deg, #241015 0%, #12090b 55%, #1d0e12 100%);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  border-bottom: 3px solid #9e1b32;
+  box-shadow:
+    0 28px 55px -15px rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255, 236, 185, 0.35);
+  transform-style: preserve-3d;
+  transition: transform 0.18s ease-out;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.chandelierGlow {
+  position: absolute;
+  top: -40px;
+  right: 8%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 219, 128, 0.42) 0%, rgba(212, 175, 55, 0.08) 50%, transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+  animation: pulseLight 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes pulseLight {
+  0% { opacity: 0.75; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+.textLayer {
+  position: relative;
+  z-index: 2;
+  transform: translateZ(28px);
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: #f4d06f;
+  margin-bottom: 6px;
+}
+
+.heading {
+  margin: 0 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #fff8ee;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.sub {
+  margin: 0;
+  color: #cbbba8;
+  font-size: 0.95rem;
+  max-width: 540px;
+}
+
+/* Obiect 3D decorativ: Candelabru stilizat cu inele aurii */
+.chandelier3d {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(42px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ringOuter,
+.ringInner,
+.crystalCore {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.ringOuter {
+  width: 104px;
+  height: 104px;
+  border: 2px solid rgba(244, 208, 111, 0.65);
+  box-shadow: 0 0 22px rgba(212, 175, 55, 0.45), inset 0 0 14px rgba(212, 175, 55, 0.3);
+  animation: orbit 12s linear infinite;
+}
+
+.ringInner {
+  width: 72px;
+  height: 72px;
+  border: 1.5px dashed rgba(255, 232, 165, 0.75);
+  animation: orbitReverse 8s linear infinite;
+}
+
+.crystalCore {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle at 35% 35%, #fff7db, #d4af37 65%, #7c580c);
+  box-shadow: 0 0 28px #f4d06f, 0 0 50px rgba(212, 175, 55, 0.65);
+}
+
+@keyframes orbit {
+  from { transform: rotateX(58deg) rotateZ(0deg); }
+  to { transform: rotateX(58deg) rotateZ(360deg); }
+}
+
+@keyframes orbitReverse {
+  from { transform: rotateY(55deg) rotateZ(360deg); }
+  to { transform: rotateY(55deg) rotateZ(0deg); }
+}
+
+@media (max-width: 700px) {
+  .card3d {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .chandelier3d {
+    display: none;
+  }
+}

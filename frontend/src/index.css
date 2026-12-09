@@ -1,102 +1,159 @@
-/* Stiluri globale: variabile, elemente de bază, clase comune.
-   Stilurile de componentă stau în fișiere *.module.css */
-
-* {
-  box-sizing: border-box;
-}
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
 
 :root {
-  --bg: #f4f5f7;
-  --card: #ffffff;
-  --text: #1f2933;
-  --muted: #6b7280;
-  --accent: #5b3fd9;
-  --accent-dark: #4338ca;
-  --accent-soft: #ede9fe;
-  --border: #e5e7eb;
-  --mica: #0d9488;
-  --medie: #d97706;
-  --mare: #db2777;
-  --error-bg: #fdf2f8;
-  --error-border: #fbcfe8;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --radius: 12px;
+  --bg-obsidian: #090607;
+  --bg-mahogany: #160c0e;
+  --card: rgba(24, 15, 18, 0.86);
+  --card-solid: #1a1013;
+  --text: #f6efe6;
+  --muted: #b6a699;
+  --border: rgba(212, 175, 55, 0.22);
+  --velvet-crimson: #9e1b32;
+  --velvet-glow: rgba(184, 34, 60, 0.35);
+  --accent: #d4af37;
+  --accent-bright: #f4d06f;
+  --accent-soft: rgba(212, 175, 55, 0.12);
+
+  --mare: #e13b56;
+  --medie: #e5a93c;
+  --mica: #38b28c;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14121d;
-    --card: #1e1b2e;
-    --text: #e5e7eb;
-    --muted: #9ca3af;
-    --border: #352f4d;
-    --accent-soft: #222342;
-    --error-bg: #2a1622;
-    --error-border: #4a2437;
-    --shadow: none;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   color: var(--text);
-  line-height: 1.5;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 82% 18%, rgba(244, 208, 111, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 50% 85%, rgba(158, 27, 50, 0.22) 0%, transparent 55%),
+    linear-gradient(160deg, #0b0708 0%, #170c0f 50%, #090607 100%);
+  background-attachment: fixed;
+  perspective: 1400px;
+  overflow-x: hidden;
 }
 
-a {
-  color: var(--accent);
+/* Bara de navigare tip Bar de Mahon cu reflexie aurie */
+header,
+header > div,
+nav {
+  background: linear-gradient(180deg, rgba(34, 15, 20, 0.96) 0%, rgba(18, 10, 12, 0.94) 100%) !important;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35) !important;
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(244, 208, 111, 0.25) !important;
+  backdrop-filter: blur(14px);
 }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+header h1,
+header a {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 0.03em;
+  color: var(--text) !important;
 }
 
-.panel {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+header a[aria-current="page"],
+header a.active {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(158, 27, 50, 0.28)) !important;
+  border: 1px solid rgba(212, 175, 55, 0.45) !important;
+  color: var(--accent-bright) !important;
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.2);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  transform-style: preserve-3d;
+}
+
+footer {
+  color: var(--muted) !important;
+  border-top: 1px solid rgba(212, 175, 55, 0.15);
+  margin-top: 40px;
   padding: 20px;
-  box-shadow: var(--shadow);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+/* Panouri 3D tip masă lăcuită din mahon și sticlă fumurie */
+.panel {
+  position: relative;
+  background: linear-gradient(155deg, rgba(32, 19, 23, 0.92) 0%, rgba(16, 10, 12, 0.95) 100%);
+  border: 1px solid var(--border);
+  border-top: 1px solid rgba(244, 208, 111, 0.42);
+  border-left: 3px solid var(--velvet-crimson);
+  border-radius: 18px;
+  padding: 26px;
+  backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 24px 48px -12px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(212, 175, 55, 0.06),
+    inset 0 1px 0 rgba(255, 235, 190, 0.16);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.panel:hover {
+  transform: translateY(-4px) translateZ(8px);
+  border-color: rgba(212, 175, 55, 0.45);
+  box-shadow:
+    0 32px 60px -14px rgba(0, 0, 0, 0.92),
+    0 0 36px rgba(212, 175, 55, 0.14),
+    inset 0 1px 0 rgba(255, 235, 190, 0.25);
 }
 
 .panel h2 {
   margin-top: 0;
-  font-size: 1.2rem;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent-bright);
+  text-shadow: 0 2px 12px rgba(212, 175, 55, 0.25);
 }
 
-.info {
-  color: var(--muted);
-}
-
-.empty {
-  color: var(--muted);
-  font-style: italic;
-}
-
-.error {
-  color: var(--mare);
-  background: var(--error-bg);
-  border: 1px solid var(--error-border);
-  border-radius: 8px;
-  padding: 10px 12px;
-}
-
+/* Butoane 3D tactile (Aur & Catifea Carmin) */
 .btn {
-  padding: 10px 14px;
-  border: none;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fff;
+  position: relative;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 232, 170, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(135deg, #e2be53 0%, #b88a1e 100%);
+  color: #140b08;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  box-shadow:
+    0 6px 0 #6e4f0b,
+    0 12px 24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
 }
 
-.btn:hover {
-  background: var(--accent-dark);
+.btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #6e4f0b,
+    0 16px 30px rgba(212, 175, 55, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #6e4f0b,
+    0 6px 12px rgba(0, 0, 0, 0.7);
 }
 
 .btn:disabled {
@@ -105,27 +162,67 @@ a {
 }
 
 .btn-danger {
-  border: 1px solid var(--mare);
-  background: transparent;
-  color: var(--mare);
-  border-radius: 8px;
-  padding: 6px 12px;
+  padding: 8px 14px;
+  border: 1px solid rgba(225, 59, 86, 0.55);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(158, 27, 50, 0.35), rgba(82, 12, 26, 0.55));
+  color: #ff9eb0;
   font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 160, 180, 0.2);
+  transition: all 0.2s ease;
 }
 
 .btn-danger:hover {
-  background: var(--mare);
-  color: #fff;
+  background: linear-gradient(145deg, #b8223c, #7a1124);
+  color: #ffffff;
+  border-color: #ff6b84;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(184, 34, 60, 0.45);
 }
 
+/* Badge-uri 3D de prioritate */
 .badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
   border-radius: 999px;
-  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.4);
 }
-.badge-mica { background: var(--mica); }
-.badge-medie { background: var(--medie); }
-.badge-mare { background: var(--mare); }
+
+.badge-mare {
+  background: rgba(184, 34, 60, 0.28);
+  color: #ff8fa3;
+  border: 1px solid rgba(225, 59, 86, 0.55);
+}
+
+.badge-medie {
+  background: rgba(212, 175, 55, 0.2);
+  color: #f4d06f;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.badge-mica {
+  background: rgba(56, 178, 140, 0.2);
+  color: #7ee8c7;
+  border: 1px solid rgba(56, 178, 140, 0.45);
+}
+
+.info {
+  color: var(--accent-bright);
+  font-style: italic;
+}
+
+.error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(158, 27, 50, 0.25);
+  border: 1px solid rgba(225, 59, 86, 0.5);
+  color: #ffb3c0;
+  font-size: 0.9rem;
+}

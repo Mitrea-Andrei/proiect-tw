@@ -147,3 +147,15 @@ Open `index.html` in a browser. No build step, no server.
 ```bash
 cd backend && npm install && npm run dev   # terminal 1, port 3001
 cd frontend && npm install && npm run dev  # terminal 2, port 5173
+
+
+
+
+
+## Stage 10: MariaDB, full CRUD and 3D Lounge UI
+
+MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `preparate`), with foreign keys, parameterized queries and a `LEFT JOIN` that brings the category name with every dish. Editing is done on the detail page, and the interface features a 3D lounge theme with interactive perspective tilt cards and ambient gold lighting.
+
+```bash
+cp .env.example .env
+docker compose up -d

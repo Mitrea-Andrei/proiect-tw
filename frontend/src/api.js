@@ -39,3 +39,7 @@ export function deletePreparat(id) {
     method: "DELETE",
   });
 }
+
+export function fetchCategorii() {
+  return request("/categorii");
+}
