@@ -148,6 +148,22 @@ Open `index.html` in a browser. No build step, no server.
 cd backend && npm install && npm run dev   # terminal 1, port 3001
 cd frontend && npm install && npm run dev  # terminal 2, port 5173
 
+## Stage 9: own backend with Express
+
+Custom Node.js and Express API replacing `json-server`, exposing `GET /health` and full CRUD routes for `/preparate` with server-side validation, proper HTTP status codes (`200`, `201`, `204`, `400`, `404`), and CORS configured via environment variables.
+
+## Stage 9: checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S9-R1 | Express server with `/health` endpoint | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/app.js | `curl http://localhost:3001/health` |
+| S9-R2 | CRUD endpoints for `/preparate` (`GET`, `POST`, `PATCH`, `DELETE`) | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/preparate.js | test each route |
+| S9-R3 | server-side validation (`400` on invalid input, `404` on missing id) | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/validation.js | send invalid payload / unknown id |
+| S9-R4 | port and CORS configured via `.env` / `.env.example` | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/.env.example | read |
+| S9-R5 | frontend `api.js` connected to the Express backend | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/api.js | open app in browser |
+| S9-R6 | README Stage 9 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-9.md | read |
+| S9-R7 | commit for Stage 9 pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
+
 
 
 
@@ -159,6 +175,20 @@ MariaDB runs in Docker. Data lives in three tables (`users`, `categorii`, `prepa
 ```bash
 cp .env.example .env
 docker compose up -d
+
+## Stage 10: checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S10-R1 | three tables with primary and foreign keys | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/database/schema.sql | read |
+| S10-R2 | data survives server and container restart | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/docker-compose.yml | restart, refresh |
+| S10-R3 | list shows the category name via JOIN | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/preparate.js#L10-L15 | open the list |
+| S10-R4 | add, edit, toggle, delete from the UI | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/pages/TaskDetaliuPage.jsx | try each |
+| S10-R5 | no SQL built from client values | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/preparate.js | search for `${` in queries |
+| S10-R6 | .env not on GitHub, app user is not root | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/.gitignore, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/.env.example | repo file list |
+| S10-R7 | compose up starts the DB, down -v resets it | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/docker-compose.yml | run both |
+| S10-R8 | README Stage 10 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-10.md | read |
+| S10-R9 | commit "etapa 10+stilizare site" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
 
 
 
@@ -177,3 +207,18 @@ Register and login with hashed passwords and JWT. Every dish belongs to a user, 
 - [x] Stage 10: MariaDB and full CRUD
 - [x] Stage 11: authentication with JWT
 - [ ] Stage 12: Docker Compose
+
+
+## Stage 11: checklist
+
+| ID | Requirement | Where (permalink) | How to check |
+| --- | --- | --- | --- |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/auth.js#L26-L52 | SELECT parola_hash FROM users |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/auth.js#L55-L69 | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/app.js#L18, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/middleware/auth.js | curl without header |
+| S11-R4 | two users see different lists | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/preparate.js#L45-L51 | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/preparate.js#L30-L42 | request Ana's id with Bogdan's token |
+| S11-R6 | user_id comes only from req.user.id | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/backend/src/routes/preparate.js | search for DEMO_USER_ID, req.body.user_id |
+| S11-R7 | refresh keeps the session, logout closes it | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/frontend/src/auth/AuthContext.jsx#L15-L24 | refresh, then Ieșire |
+| S11-R8 | README Stage 11 section + AI log | https://github.com/Mitrea-Andrei/proiect-tw/blob/main/README.md, https://github.com/Mitrea-Andrei/proiect-tw/blob/main/ai-log/etapa-11.md | read |
+| S11-R9 | commit "Stage 11: authentication with JWT" pushed | https://github.com/Mitrea-Andrei/proiect-tw/commits/main | commit history |
