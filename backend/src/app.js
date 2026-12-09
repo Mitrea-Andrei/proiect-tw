@@ -2,6 +2,8 @@ import express from "express";
 import cors from "cors";
 import preparateRouter from "./routes/preparate.js";
 import categoriiRouter from "./routes/categorii.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -12,7 +14,9 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/preparate", preparateRouter);
+app.use("/auth", authRouter);
+// Tot ce e sub /preparate cere un token valid
+app.use("/preparate", requireAuth, preparateRouter);
 app.use("/categorii", categoriiRouter);
 
 app.use((req, res) => {
@@ -20,6 +24,7 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  // Cheie străină invalidă, de exemplu categorie_id inexistent
   if (err.code === "ER_NO_REFERENCED_ROW_2") {
     return res.status(400).json({ error: "Categoria nu există" });
   }

@@ -11,3 +11,27 @@
 .active { opacity: 1; background: rgba(255, 255, 255, 0.25); }
 .main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
 .footer { text-align: center; color: var(--muted); padding: 24px 16px; }
+
+/* Etapa 11: numele utilizatorului și butonul de ieșire */
+.user {
+  padding: 0 10px;
+  font-weight: 600;
+  color: #f4d06f;
+}
+
+.logout {
+  background: rgba(158, 27, 50, 0.35);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #fff8ee;
+  border-radius: 8px;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout:hover {
+  background: #9e1b32;
+  border-color: #f4d06f;
+}
